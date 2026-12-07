@@ -1,0 +1,19 @@
+.brand .brand-logo{display:block;width:190px;max-width:100%;height:auto;aspect-ratio:2268 / 311}
+.brand span{font-size:13px;line-height:20px;margin-top:10px;color:var(--muted)}
+body{--action-fill:#D5BA89;--action-text:#121212;--action-hover:#C5A56E;--focus:#8C6533;--accent:#8C6533;--gold:#F5E5C5;--green:#8C6533}
+body.dark{--action-fill:#D5BA89;--action-text:#121212;--action-hover:#E2CAA1;--focus:#D5BA89;--accent:#D5BA89;--gold:#493C29;--green:#D5BA89}
+.primary,.demo .primary{background:var(--action-fill);color:var(--action-text);border:1px solid transparent}
+.primary:hover:not(:disabled){background:var(--action-hover)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.toggle:checked{background:var(--focus)}
+input[type=range]{accent-color:var(--focus)}
+nav a.active{background:var(--gold);color:var(--accent)}
+.segments button.active{background:var(--gold);color:var(--accent)}
+.overview{display:block;position:relative;min-height:0;padding:32px 0 40px;background:transparent;color:var(--ink)}
+.overview>div{position:relative;width:100%;padding:0;background:transparent}
+.overview h1{font-size:36px;max-width:600px}
+.overview .eyebrow{color:#8C6533}
+.overview p,.overview .stats span{color:var(--muted)}
+.overview .status{border-color:#D9D9D9;color:#62656D}
+@media(max-width:1100px){.overview h1{font-size:30px}}
+@media(max-width:760px){.overview{padding:12px 0 28px}.overview h1{font-size:28px}.overview .stats{gap:24px}}
