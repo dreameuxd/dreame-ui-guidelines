@@ -21,3 +21,21 @@ pages.icons=()=>heading('ICON LIBRARY','图标库','')+`<label class="icon-libra
 const documentIconBind=bind;
 bind=function(){documentIconBind();document.querySelectorAll('[data-original-icon]').forEach(b=>b.onclick=()=>{const a=document.createElement('a');a.href=`assets/original-icon-${b.dataset.originalIcon}.svg`;a.download=`dreame-original-${b.dataset.originalIcon}.svg`;a.click();});};
 render();
+
+// Reference-backed foundations share the existing chapter and theme lifecycle.
+(() => {
+const typeScale=[['Heading 1',32,36],['Heading 2',28,32],['Heading 3',24,28],['Heading 4',20,24],['Title L',18,22],['Title M',16,20],['Body M',14,18],['Body M Paragraph',14,22],['Body S',12,16],['Label',11,14],['Caption',10,12]];
+const shadows=[['Center XS',0,2,0,6],['Center SM',0,8,0,8],['Center MD',0,16,0,10],['Center LG',0,32,0,12],['Soft XS',2,6,-2,10],['Soft SM',4,12,-4,12],['Soft MD',8,24,-8,16],['Soft LG',12,40,-12,24]];
+let weight=400;
+pages.typography=()=>heading('FOUNDATIONS','MiSans 字体排版','')+`<div class="foundation-toolbar"><span>MiSans</span><div class="segments">${[['Light',300],['Regular',400],['Medium',500],['Semibold',600]].map(([n,v])=>`<button data-type-weight="${v}" aria-pressed="${weight===v}" class="${weight===v?'active':''}">${n}</button>`).join('')}</div></div><div class="foundation-types">${typeScale.map(([n,s,l])=>`<div class="foundation-type"><code>${n}</code><span data-type-preview style="font-size:${s}px;line-height:${l}px;font-weight:${weight}">追觅 Dreame · 012345</span><code>${s} / ${l} px</code></div>`).join('')}</div>`;
+pages.layout=()=>heading('FOUNDATIONS','布局与间距','')+`<div class="foundation-section"><h2>Spacing · 4 px</h2><div class="foundation-spacing">${[4,8,12,16,20,24,32,40,48,56,64,72,80].map(n=>`<div><div class="foundation-ruler" style="height:${n}px"></div><strong>${n}</strong><code>${n/4}n</code></div>`).join('')}</div></div><div class="foundation-section"><h2>Radius</h2><div class="foundation-radii">${[2,4,8,12,16,20,24,999].map(n=>`<div><div style="border-radius:${n}px"></div><code>${n===999?'Full':n+' px'}</code></div>`).join('')}</div><div class="foundation-mapping">${[['Compact',4],['Control',8],['Floating',12],['Container',16],['Overlay',24],['Full',999]].map(([n,v])=>`<span>${n}<b>${v} px</b></span>`).join('')}</div></div><div class="foundation-section"><h2>Elevation</h2><div class="foundation-shadows">${shadows.map(([n,y,b,s,a])=>`<div><div class="foundation-shadow" style="box-shadow:0 ${y}px ${b}px ${s}px rgb(0 0 0 / ${a}%)">${n}</div><code>0 / ${y} / ${b} / ${s}</code><small>Black ${a}%</small></div>`).join('')}</div></div><div class="foundation-section"><h2>Divider</h2><div class="foundation-divider"><span>Solid · 0.5 px</span><hr><span>Dashed · 1.5 px</span><hr class="dashed"></div></div>`;
+const originalComponents=pages.components;
+function interactionContent(){const template=document.createElement('template');template.innerHTML=originalComponents();template.content.querySelector('.pagehead')?.remove();return template.innerHTML;}
+pages.components=()=>heading('COMPONENTS','组件','交互控件与页面模块，共用一致的状态与视觉规则。')+`<section class="interaction-catalog"><div class="section-title"><h2>交互组件</h2><span>INTERACTIVE CONTROLS</span></div>${interactionContent()}<section class="foundation-section foundation-buttons"><h2>Button</h2>${[['Filled','filled'],['Outlined','outlined'],['Text','text']].map(([n,c])=>`<div class="foundation-button-row"><code>${n}</code><button class="foundation-button ${c}" data-demo-toggle aria-pressed="false">Brand</button><button class="foundation-button ${c} neutral" data-demo-toggle aria-pressed="false">Neutral</button><button class="foundation-button ${c}" disabled>Disabled</button></div>`).join('')}</section></section>`;
+document.addEventListener('click',e=>{
+ const w=e.target.closest('[data-type-weight]');
+ if(w){weight=Number(w.dataset.typeWeight);document.querySelectorAll('[data-type-weight]').forEach(b=>{b.classList.toggle('active',b===w);b.setAttribute('aria-pressed',String(b===w));});document.querySelectorAll('[data-type-preview]').forEach(n=>n.style.fontWeight=weight);}
+ const b=e.target.closest('[data-demo-toggle]');if(b)b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
+});
+render();
+})();

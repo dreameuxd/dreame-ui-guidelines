@@ -91,3 +91,21 @@ function arrangeInteractionGallery(){
 }
 bind=motionBind;
 render();
+
+(() => {
+ let dispose=()=>{};
+ const previousBind=bind;
+ bind=function(){previousBind();dispose();const canvas=document.querySelector('.dreame-particle-band canvas');if(!canvas)return;
+ const ctx=canvas.getContext('2d');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let particles=[],width=0,height=0,frame=0,visible=false,last=0;const pointer={x:-1000,y:-1000,down:false};
+ function resize(){const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=width*dpr;canvas.height=height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const mask=document.createElement('canvas');mask.width=Math.ceil(width);mask.height=Math.ceil(height);const m=mask.getContext('2d');m.font='900 100px MiSans, Arial, sans-serif';const size=width*1.02/m.measureText('Dreame UXD').width*100;m.font=`900 ${size}px MiSans, Arial, sans-serif`;m.textAlign='center';m.textBaseline='middle';m.fillText('Dreame UXD',width/2,height*.84);const pixels=m.getImageData(0,0,mask.width,mask.height).data;
+ const step=width<600?5:7;particles=[];for(let y=3;y<height;y+=step)for(let x=3;x<width;x+=step){if(pixels[(Math.floor(y)*mask.width+Math.floor(x))*4+3]>100)continue;particles.push({x,y,size:step*.68,angle:0,near:false,delay:0});}draw();}
+ function draw(){ctx.clearRect(0,0,width,height);const dark=document.body.classList.contains('dark');const now=performance.now();for(const p of particles){const dist=Math.hypot(p.x-pointer.x,p.y-pointer.y);const near=dist<100;if(!reduced&&near&&!p.near&&p.angle===0){p.angle=.001;p.delay=now+dist*1.2;}p.near=near;if(p.angle>0&&now>=p.delay){p.angle+=.16;if(p.angle>=Math.PI*2)p.angle=0;}const cosine=Math.cos(p.angle);const tileWidth=Math.max(.6,Math.abs(cosine)*p.size);ctx.fillStyle=dark?(cosine<0?'#F0E5D0':'#D1C09D'):(cosine<0?'#C9B88F':'#8C6533');ctx.globalAlpha=(dark?.29:.17)*(1-.45*Math.abs(Math.sin(p.angle)));ctx.save();ctx.translate(p.x,p.y);ctx.transform(1,Math.sin(p.angle)*.18,0,1,0,0);ctx.fillRect(-tileWidth/2,-p.size/2,tileWidth,p.size);ctx.restore();}ctx.globalAlpha=1;}
+ function tick(time){if(visible&&time-last>25){draw();last=time;}frame=requestAnimationFrame(tick);}
+ const move=e=>{const r=canvas.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;};const leave=()=>{pointer.x=pointer.y=-1000;pointer.down=false;};const down=e=>{move(e);pointer.down=true;canvas.setPointerCapture(e.pointerId);};const up=()=>pointer.down=false;
+ canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerleave',leave);canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',leave);
+ const observer=new ResizeObserver(resize);observer.observe(canvas);const intersection=new IntersectionObserver(es=>{visible=es[0].isIntersecting;});intersection.observe(canvas);resize();if(!reduced)frame=requestAnimationFrame(tick);document.fonts.ready.then(()=>{if(canvas.isConnected)resize();});
+ dispose=()=>{cancelAnimationFrame(frame);observer.disconnect();intersection.disconnect();};
+ };render();
+})();
