@@ -20,6 +20,7 @@ render=function(){
  document.getElementById('ai-plugins')?.insertAdjacentHTML('beforebegin','<section class="dreame-particle-band" aria-label="Dreame UXD 粒子互动"><canvas aria-label="Dreame UXD" role="img"></canvas></section>');
  active=chapterIds.includes(requested)?requested:'overview';
  document.querySelectorAll('.home-link[href="#icons"]').forEach(link=>link.remove());
+ document.querySelectorAll('.home-link>img').forEach(img=>{const frame=document.createElement('span');frame.className='home-icon-frame';img.before(frame);frame.append(img);});
  bind();continuousReady=true;
  chapterObserver?.disconnect();
  chapterObserver=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);if(!visible.length)return;const id=visible[0].target.id;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+id));$('#crumb').textContent='设计体系 / '+navItems.find(n=>n[0]===id)[1];},{rootMargin:'-15% 0px -65% 0px'});
